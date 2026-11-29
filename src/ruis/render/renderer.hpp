@@ -61,6 +61,11 @@ public:
 		 */
 		const utki::shared_ref<const vertex_buffer> quad_01_vbo;
 
+		/**
+		 * @brief Indices for rendering the unit quad as a triangle strip.
+		 * Note that triangle strip is chosen instead of triangle fan because fan
+		 * is not supported by all 3d apis, e.g. Direct3D 11/12.
+		 */
 		const utki::shared_ref<const index_buffer> quad_strip_indices;
 		const utki::shared_ref<const vertex_array> pos_quad_01_vao;
 		const utki::shared_ref<const vertex_array> pos_tex_quad_01_vao;

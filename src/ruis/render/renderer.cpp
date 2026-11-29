@@ -49,8 +49,6 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 		vec2(1, 1),
 		vec2(1, 0)
 	}))),
-	// NOTE: triangle strip is used instead of triangle fan because fan is not
-	// supported by all 3d apis, e.g. Direct3D 11/12
 	quad_strip_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 3, 2}))),
 	pos_quad_01_vao(
 		factory.make_vertex_array({this->quad_01_vbo}, this->quad_strip_indices, vertex_array::mode::triangle_strip)
