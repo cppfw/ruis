@@ -49,13 +49,13 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 		vec2(1, 1),
 		vec2(1, 0)
 	}))),
-	quad_strip_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 2, 3}))),
+	quad_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 2, 3}))),
 	pos_quad_01_vao(
-		factory.make_vertex_array({this->quad_01_vbo}, this->quad_strip_indices, vertex_array::mode::triangle_strip)
+		factory.make_vertex_array({this->quad_01_vbo}, this->quad_indices, vertex_array::mode::triangle_strip)
 	),
 	pos_tex_quad_01_vao(factory.make_vertex_array(
 		{this->quad_01_vbo, this->quad_01_vbo},
-		this->quad_strip_indices,
+		this->quad_indices,
 		vertex_array::mode::triangle_strip
 	)),
 	// clang-format off
@@ -72,7 +72,7 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(utki::half, 0)
 					}))
 				},
-				this->quad_strip_indices,
+				this->quad_indices,
 				vertex_array::mode::triangle_strip
 			),
 			// right-top
@@ -86,7 +86,7 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(1, 0)
 					}))
 				},
-				this->quad_strip_indices,
+				this->quad_indices,
 				vertex_array::mode::triangle_strip
 			),
 			// right-bottom
@@ -100,7 +100,7 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(1, utki::half)
 					}))
 				},
-				this->quad_strip_indices,
+				this->quad_indices,
 				vertex_array::mode::triangle_strip
 			),
 			// left-bottom
@@ -114,7 +114,7 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(utki::half, utki::half)
 					}))
 				},
-				this->quad_strip_indices,
+				this->quad_indices,
 				vertex_array::mode::triangle_strip
 			)
 		}

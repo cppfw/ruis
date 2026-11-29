@@ -412,7 +412,7 @@ utki::shared_ref<const ruis::render::vertex_array> make_quad_vao(
 			factory.make_vertex_buffer(tex_coords_array)
 		},
 		// clang-format on
-		objects.quad_strip_indices,
+		objects.quad_indices,
 		ruis::render::vertex_array::mode::triangle_strip
 	);
 }
