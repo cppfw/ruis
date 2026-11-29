@@ -49,14 +49,14 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 		vec2(1, 1),
 		vec2(1, 0)
 	}))),
-	quad_fan_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 2, 3}))),
+	quad_strip_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 3, 2}))),
 	pos_quad_01_vao(
-		factory.make_vertex_array({this->quad_01_vbo}, this->quad_fan_indices, vertex_array::mode::triangle_fan)
+		factory.make_vertex_array({this->quad_01_vbo}, this->quad_strip_indices, vertex_array::mode::triangle_strip)
 	),
 	pos_tex_quad_01_vao(factory.make_vertex_array(
 		{this->quad_01_vbo, this->quad_01_vbo},
-		this->quad_fan_indices,
-		vertex_array::mode::triangle_fan
+		this->quad_strip_indices,
+		vertex_array::mode::triangle_strip
 	)),
 	// clang-format off
 	pos_tex_texture_quadrants_01_vaos(
@@ -72,8 +72,8 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(utki::half, 0)
 					}))
 				},
-				this->quad_fan_indices,
-				vertex_array::mode::triangle_fan
+				this->quad_strip_indices,
+				vertex_array::mode::triangle_strip
 			),
 			// right-top
 			factory.make_vertex_array(
@@ -86,8 +86,8 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(1, 0)
 					}))
 				},
-				this->quad_fan_indices,
-				vertex_array::mode::triangle_fan
+				this->quad_strip_indices,
+				vertex_array::mode::triangle_strip
 			),
 			// right-bottom
 			factory.make_vertex_array(
@@ -100,8 +100,8 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(1, utki::half)
 					}))
 				},
-				this->quad_fan_indices,
-				vertex_array::mode::triangle_fan
+				this->quad_strip_indices,
+				vertex_array::mode::triangle_strip
 			),
 			// left-bottom
 			factory.make_vertex_array(
@@ -114,8 +114,8 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 						vec2(utki::half, utki::half)
 					}))
 				},
-				this->quad_fan_indices,
-				vertex_array::mode::triangle_fan
+				this->quad_strip_indices,
+				vertex_array::mode::triangle_strip
 			)
 		}
 	),
