@@ -73,14 +73,20 @@ void frame_buffer::apply(std::function<void()> func)
 		throw std::logic_error("framebuffer::apply(): the framebuffer's rendering_context is not current");
 	}
 
+	// Restore order: the framebuffer is restored first and then the viewport.
+	// This is essential for renderers whose set_viewport() computes absolute
+	// coordinates from the height of the current render target: at viewport
+	// restore time the framebuffer must already be restored to the screen
+	// (or to whatever the previous target was) so that the height of the
+	// screen, not of the cache framebuffer, is used.
+	utki::scope_exit viewport_scope_exit([old_viewport = rc.get_viewport(), &rc]() {
+		rc.set_viewport(old_viewport);
+	});
 	utki::scope_exit framebuffer_scope_exit([old_framebuffer = rc.get_framebuffer(), &rc]() {
 		rc.set_framebuffer(old_framebuffer.get());
 	});
 	rc.set_framebuffer(this);
 
-	utki::scope_exit viewport_scope_exit([old_viewport = rc.get_viewport(), &rc]() {
-		rc.set_viewport(old_viewport);
-	});
 	rc.set_viewport(r4::rectangle<uint32_t>(0, this->dims()));
 
 	func();
