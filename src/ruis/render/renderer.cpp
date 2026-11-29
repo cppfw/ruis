@@ -49,7 +49,7 @@ renderer::objects::objects(const ruis::render::factory& factory) :
 		vec2(1, 1),
 		vec2(1, 0)
 	}))),
-	quad_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 2, 3}))),
+	quad_indices(factory.make_index_buffer(utki::make_span(std::array<uint16_t, 4>{0, 1, 3, 2}))),
 	pos_quad_01_vao(
 		factory.make_vertex_array({this->quad_01_vbo}, this->quad_indices, vertex_array::mode::triangle_strip)
 	),
