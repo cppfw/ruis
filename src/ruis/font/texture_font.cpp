@@ -183,8 +183,8 @@ texture_font::glyph texture_font::load_glyph(char32_t c) const
 			rc.make_vertex_buffer(utki::make_span(ftg.vertices)),
 			this->common_rendering_objects.get().quad_01_vbo
 		},
-		this->common_rendering_objects.get().quad_fan_indices,
-		render::vertex_array::mode::triangle_fan
+		this->common_rendering_objects.get().quad_strip_indices,
+		render::vertex_array::mode::triangle_strip
 	).to_shared_ptr();
 
 	g.tex = rc.make_texture_2d(

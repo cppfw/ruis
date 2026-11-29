@@ -61,7 +61,7 @@ public:
 		 */
 		const utki::shared_ref<const vertex_buffer> quad_01_vbo;
 
-		const utki::shared_ref<const index_buffer> quad_fan_indices;
+		const utki::shared_ref<const index_buffer> quad_strip_indices;
 		const utki::shared_ref<const vertex_array> pos_quad_01_vao;
 		const utki::shared_ref<const vertex_array> pos_tex_quad_01_vao;
 
