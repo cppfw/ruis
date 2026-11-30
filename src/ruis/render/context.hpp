@@ -92,7 +92,12 @@ public:
 	/**
 	 * @brief Initial matrix to use for rendering.
 	 * The initial coordinate system is right-handed.
-	 * The initial matrix makes viewport edges to be: left = 0, right = 1, top = 0, bottom = 1.
+	 *
+	 * Convention: NDC (normalized device coordinates) spans x, y, z from [0, 1],
+	 * x-axis right, y-axis down, z-axis away from the viewer. With the initial_matrix:
+	 * x = 0 maps to the left viewport edge, x = 1 to the right viewport edge;
+	 * y = 0 maps to the top viewport edge, y = 1 to the bottom viewport edge;
+	 * z = 0 maps to the near clipping plane, z = 1 to the far clipping plane.
 	 */
 	const r4::matrix4<float> initial_matrix;
 
