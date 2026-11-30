@@ -164,7 +164,7 @@ public:
 	// =====================================
 	// ====== state control functions ======
 
-private:
+protected:
 	/**
 	 * @brief Set current frame buffer.
 	 * @param fb - frame buffer to set as the current one.
