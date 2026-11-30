@@ -79,9 +79,7 @@ void cube_widget::update(uint32_t dt)
 void cube_widget::render(const ruis::mat4& matrix) const
 {
 	ruis::mat4 matr(matrix);
-	matr.scale(this->rect().d / 2);
-	matr.translate(1, 1);
-	matr.scale(1, -1, -1); // y down, z away
+	matr.scale(this->rect().d);
 	// NOLINTNEXTLINE(cppcoreguidelines-avoid-magic-numbers)
 	matr.frustum(-2, 2, -1.5, 1.5, 2, 100);
 	matr.translate(0, 0, -4);
