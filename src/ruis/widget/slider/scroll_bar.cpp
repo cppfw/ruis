@@ -95,11 +95,11 @@ std::vector<utki::shared_ref<ruis::widget>> make_widgets(const utki::shared_ref<
 } // namespace
 
 scroll_bar::scroll_bar( //
-	const utki::shared_ref<ruis::context>& c,
+	const utki::shared_ref<ruis::context>& context,
 	all_parameters params
 ) :
 	widget( //
-		c,
+		context,
 		std::move(params.layout_params),
 		std::move(params.widget)
 	),
