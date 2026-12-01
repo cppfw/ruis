@@ -8,7 +8,7 @@
       {
         "kind": "git",
         "repository": "https://github.com/cppfw/vcpkg-repo/",
-        "baseline": "a890a58ade57ae341232c8aeb9e3e0347f695f89",
+        "baseline": "9fda5016dcd22857de5dd20702428ac8d1652a99",
         "reference": "main",
         "packages": [
           "myci",
