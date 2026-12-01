@@ -99,6 +99,7 @@ void context::apply(std::function<void()> func)
 
 void context::set_framebuffer(frame_buffer* fb)
 {
+	// TODO: check that the framebuffer belongs to this context
 	this->set_framebuffer_internal(fb);
 	if (fb) {
 		this->cur_fb = fb->weak_from_this();
