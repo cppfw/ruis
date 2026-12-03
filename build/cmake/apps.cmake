@@ -31,6 +31,10 @@ myci_add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../../../ruis-render-directx/bui
     BINARY_DIR
         ruis-render-directx
 )
+myci_add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../../../ruis-render-metal/build/cmake
+    BINARY_DIR
+        ruis-render-metal
+)
 myci_add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/../../../ruisapp/build/cmake
     BINARY_DIR
         ruisapp
