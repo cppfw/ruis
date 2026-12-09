@@ -110,7 +110,7 @@ class native_window
 	 */
 	virtual void set_mouse_cursor(ruis::mouse_cursor c) {}
 
-protected:
+public:
 	/**
 	 * @brief Check if vsync is enabled.
 	 * @return true if vsync is enabled.
@@ -120,7 +120,6 @@ protected:
 		return this->is_vsync_enabled_v;
 	}
 
-public:
 	/**
 	 * @brief Default constructor.
 	 */
