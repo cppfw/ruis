@@ -63,6 +63,9 @@ class updater : public std::enable_shared_from_this<updater>
 
 	uint32_t last_updated_timestamp = 0;
 
+	// true if at least one updateable has been updated by the last update() call
+	bool any_updated = false;
+
 	std::list<std::shared_ptr<ruis::updateable>> to_add;
 
 	void add_pending();
@@ -84,6 +87,20 @@ public:
 
 	// returns dt to wait before next update
 	uint32_t update();
+
+	/**
+	 * @brief Check if at least one updateable has been updated by the last update() call.
+	 *
+	 * The flag is reset at the beginning of each update() call.
+	 *
+	 * Glue layers use it to know that the GUI may have been modified by the updateables
+	 * and needs rendering, similarly to how they mark the windows on GUI events.
+	 * @return true if at least one updateable has been updated, false otherwise.
+	 */
+	bool has_updated() const noexcept
+	{
+		return this->any_updated;
+	}
 
 	/**
 	 * @brief default update interval.
