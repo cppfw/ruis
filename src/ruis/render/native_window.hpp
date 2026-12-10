@@ -169,9 +169,16 @@ public:
 
 	/**
 	 * @brief Maximize or unmaximize the window.
+	 * The default implementation does not perform any actual window maximizing action,
+	 * it only stores the requested maximized state, which is then returned by
+	 * is_maximized(). This method should be overridden by the OS glue adaptation
+	 * implementation to perform the actual maximizing/unmaximizing of the native window.
 	 * @param maximized - true to maximize the window, false to unmaximize it.
 	 */
-	virtual void set_maximized(bool maximized) noexcept {}
+	virtual void set_maximized(bool maximized) noexcept
+	{
+		this->is_maximized_v = maximized;
+	}
 
 	/**
 	 * @brief Check if the window is maximized.
@@ -184,9 +191,16 @@ public:
 
 	/**
 	 * @brief Minimize or unminimize the window.
+	 * The default implementation does not perform any actual window minimizing action,
+	 * it only stores the requested minimized state, which is then returned by
+	 * is_minimized(). This method should be overridden by the OS glue adaptation
+	 * implementation to perform the actual minimizing/unminimizing of the native window.
 	 * @param minimized - true to minimize the window, false to unminimize it.
 	 */
-	virtual void set_minimized(bool minimized) noexcept {}
+	virtual void set_minimized(bool minimized) noexcept
+	{
+		this->is_minimized_v = minimized;
+	}
 
 	/**
 	 * @brief Check if the window is minimized.
