@@ -45,7 +45,7 @@ std::unique_ptr<ruis::gui> make_gui(const utki::shared_ref<ruis::context>& ctx, 
 	return gui;
 }
 
-// check that the response is a single 'ruis::gui' section with an 'ok' node
+// check that the response is a single 'ok' node
 void check_ok_response(const tml::forest& f)
 {
 	tst::check(
@@ -56,21 +56,16 @@ void check_ok_response(const tml::forest& f)
 		SL
 	);
 	tst::check(
-		f[0].value == "ruis::gui",
+		f[0].value == "ok",
 		[&](auto& o) {
 			o << f[0].value.string;
 		},
 		SL
 	);
-	const auto& ok = tml::const_crawler(f) //
-						 .to("ruis::gui") //
-						 .in() //
-						 .to("ok") //
-						 .get();
-	tst::check(ok.children.empty(), SL);
+	tst::check(f[0].children.empty(), SL);
 }
 
-// check that the response is a single 'ruis::gui' section with an 'error { <diagnostic> }' node
+// check that the response is a single 'error { <diagnostic> }' node
 void check_error_response(const tml::forest& f, const char* diagnostic)
 {
 	tst::check(
@@ -81,15 +76,13 @@ void check_error_response(const tml::forest& f, const char* diagnostic)
 		SL
 	);
 	tst::check(
-		f[0].value == "ruis::gui",
+		f[0].value == "error",
 		[&](auto& o) {
 			o << f[0].value.string;
 		},
 		SL
 	);
 	const auto& err = tml::const_crawler(f) //
-						  .to("ruis::gui") //
-						  .in() //
 						  .to("error") //
 						  .in() //
 						  .get()

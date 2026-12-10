@@ -218,18 +218,35 @@ public:
 	 * - 'send_key { action { press | release } key { name } }': inject a key event.
 	 * - 'send_character_input { string { text } [ key { name } ] }': inject a
 	 *   character input event; the associated key is optional (defaults to unknown).
+	 * - 'set_minimized { true | false }': minimize or unminimize the window.
+	 * - 'is_minimized': query whether the window is minimized; the response is
+	 *   a single 'true' or 'false' node.
+	 * - 'set_maximized { true | false }': maximize or unmaximize the window.
+	 * - 'is_maximized': query whether the window is maximized; the response is
+	 *   a single 'true' or 'false' node.
+	 * - 'set_fullscreen { true | false }': enable or disable fullscreen mode.
+	 * - 'is_fullscreen': query whether the window is fullscreen; the response is
+	 *   a single 'true' or 'false' node.
+	 * - 'get_dims': query the window dimensions in physical pixels; the response is
+	 *   two nodes with the dimensions (x, y).
+	 * - 'set_dims { x y }': set the window dimensions in physical pixels; the exact
+	 *   requested dimensions are not guaranteed to be set.
+	 * - 'set_mouse_cursor_visible { true | false }': make the mouse cursor visible
+	 *   or hide it.
+	 * - 'set_virtual_keyboard_visible { true | false }': show or hide the virtual
+	 *   keyboard; the 'general' keyboard kind is used.
 	 * - 'for_root { command }': forward command to the root widget's
 	 *   probe(); the response is the root widget's probe response.
 	 * - 'for_focused { command }': forward command to the focused widget's
 	 *   probe(); if there is no focused widget, an error is returned.
 	 *
-	 * The 'send_mouse_*', 'send_key' and 'send_character_input' commands return a
-	 * single 'ruis::gui' section containing either an 'ok' node (on success) or an
-	 * 'error { diagnostic }' node (if a parameter is missing or malformed).
+	 * The 'send_mouse_*', 'send_key', 'send_character_input' and 'set_*' commands
+	 * return either an 'ok' node (on success) or an 'error { diagnostic }' node
+	 * (if a parameter is missing or malformed).
 	 *
 	 * @param command - probe command.
-	 * @return probe response - a forest of response sections. For the forwarded
-	 *   commands the target widget's probe response (a set of sections) is
+	 * @return probe response - a forest of response nodes. For the forwarded
+	 *   commands the target widget's probe response (a set of named sections) is
 	 *   flattened to the forest.
 	 */
 	tml::forest probe(const tml::tree& command);

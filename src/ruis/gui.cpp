@@ -50,14 +50,14 @@ void gui::set_viewport(const ruis::rect& rect)
 		return;
 	}
 
-	this->context.get().ren().ctx().apply([&]() {
+	this->ctx().ren().ctx().apply([&]() {
 		this->viewport_rect = rect;
 
 		utki::log_debug([&](auto& o) {
 			o << "gui::set_viewport(): new viewport retangle = " << this->viewport_rect << std::endl;
 		});
 
-		this->context.get().ren().ctx().set_viewport(this->viewport_rect.to<uint32_t>());
+		this->ctx().ren().ctx().set_viewport(this->viewport_rect.to<uint32_t>());
 
 		this->root_widget.get().resize(this->viewport_rect.d);
 	});
@@ -156,7 +156,7 @@ void gui::send_key(
 	e.action = action;
 
 	bool consumed = false;
-	if (auto w = this->context.get().focused_widget.lock()) {
+	if (auto w = this->ctx().focused_widget.lock()) {
 		//		TRACE(<< "HandleKeyEvent(): there is a focused widget" << std::endl)
 		consumed = w->on_key_internal(e);
 	}
@@ -174,7 +174,7 @@ void gui::send_character_input(
 	key key_code
 )
 {
-	if (auto w = this->context.get().focused_widget.lock()) {
+	if (auto w = this->ctx().focused_widget.lock()) {
 		if (auto c = dynamic_cast<character_input_widget*>(w.get())) {
 			character_input_event e;
 			auto str = string_provider.get();
@@ -199,23 +199,16 @@ struct fixed_input_string_provider : public gui::input_string_provider {
 	}
 };
 
-// make a single-section 'ruis::gui' probe response forest with the given children
-tml::forest make_gui_response(tml::forest children)
-{
-	return {tml::tree(tml::leaf(utki::demangle(typeid(gui))), std::move(children))};
-}
-
-// success response: ruis::gui { ok }
+// success response: ok
 tml::forest make_gui_ok()
 {
-	return make_gui_response({tml::tree(tml::leaf("ok"))});
+	return {tml::tree(tml::leaf("ok"))};
 }
 
-// error response: ruis::gui { error { <diagnostic> } }
+// error response: error { <diagnostic> }
 tml::forest make_gui_error(std::string diagnostic)
 {
-	const tml::forest children{tml::tree(tml::leaf("error"), tml::forest{tml::tree(tml::leaf(std::move(diagnostic)))})};
-	return make_gui_response(std::move(children));
+	return {tml::tree(tml::leaf("error"), tml::forest{tml::tree(tml::leaf(std::move(diagnostic)))})};
 }
 
 } // namespace
@@ -296,6 +289,72 @@ tml::forest gui::probe(const tml::tree& command)
 		provider.str = utki::to_utf32(str);
 		this->send_character_input(provider, k);
 		return make_gui_ok();
+	} else if (command.value == "set_minimized") {
+		try {
+			const bool val = tml::const_crawler(command.children).get().value.to_bool();
+			this->ctx().window().set_minimized(val);
+			return make_gui_ok();
+		} catch (const std::exception& e) {
+			return make_gui_error(e.what());
+		}
+	} else if (command.value == "is_minimized") {
+		const bool minimized = this->ctx().window().is_minimized();
+		return {tml::tree(tml::leaf(minimized))};
+	} else if (command.value == "set_maximized") {
+		try {
+			const bool val = tml::const_crawler(command.children).get().value.to_bool();
+			this->ctx().window().set_maximized(val);
+			return make_gui_ok();
+		} catch (const std::exception& e) {
+			return make_gui_error(e.what());
+		}
+	} else if (command.value == "is_maximized") {
+		const bool maximized = this->ctx().window().is_maximized();
+		return {tml::tree(tml::leaf(maximized))};
+	} else if (command.value == "set_fullscreen") {
+		try {
+			const bool val = tml::const_crawler(command.children).get().value.to_bool();
+			this->ctx().window().set_fullscreen(val);
+			return make_gui_ok();
+		} catch (const std::exception& e) {
+			return make_gui_error(e.what());
+		}
+	} else if (command.value == "is_fullscreen") {
+		const bool fullscreen = this->ctx().window().is_fullscreen();
+		return {tml::tree(tml::leaf(fullscreen))};
+	} else if (command.value == "get_dims") {
+		const r4::vector2<unsigned> dims = this->ctx().window().get_dims();
+		return {
+			tml::tree(tml::leaf(dims.x())), //
+			tml::tree(tml::leaf(dims.y()))
+		};
+	} else if (command.value == "set_dims") {
+		try {
+			const r4::vector2<unsigned> dims{
+				unsigned(tml::const_crawler(command.children).get().value.to_uint32()), //
+				unsigned(tml::const_crawler(command.children).next().get().value.to_uint32())
+			};
+			this->ctx().window().set_dims(dims);
+			return make_gui_ok();
+		} catch (const std::exception& e) {
+			return make_gui_error(e.what());
+		}
+	} else if (command.value == "set_mouse_cursor_visible") {
+		try {
+			const bool val = tml::const_crawler(command.children).get().value.to_bool();
+			this->ctx().window().set_mouse_cursor_visible(val);
+			return make_gui_ok();
+		} catch (const std::exception& e) {
+			return make_gui_error(e.what());
+		}
+	} else if (command.value == "set_virtual_keyboard_visible") {
+		try {
+			const bool val = tml::const_crawler(command.children).get().value.to_bool();
+			this->ctx().window().set_virtual_keyboard_visible(val, keyboard_kind::general);
+			return make_gui_ok();
+		} catch (const std::exception& e) {
+			return make_gui_error(e.what());
+		}
 	} else if (command.value == "for_root") {
 		if (command.children.empty()) {
 			return make_gui_error("malformed_command");
@@ -305,7 +364,7 @@ tml::forest gui::probe(const tml::tree& command)
 		if (command.children.empty()) {
 			return make_gui_error("malformed_command");
 		}
-		if (auto w = this->context.get().focused_widget.lock()) {
+		if (auto w = this->ctx().focused_widget.lock()) {
 			return flatten(w->probe(command.children.front()));
 		}
 		return make_gui_error("no_focused_widget");
