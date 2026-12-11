@@ -75,6 +75,8 @@ public:
 
 	event_status on_mouse_move(const mouse_move_event& e) override;
 
+	event_status on_mouse_button(const mouse_button_event& e) override;
+
 	void render(const ruis::mat4& matrix) const override;
 };
 

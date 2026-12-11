@@ -61,7 +61,7 @@ text::~text()
 void text::update(uint32_t dt)
 {
 	this->marquee_time += dt;
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void text::on_lay_out()

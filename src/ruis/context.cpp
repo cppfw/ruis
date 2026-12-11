@@ -49,6 +49,8 @@ void context::set_focused_widget(const std::shared_ptr<widget>& w)
 	if (auto prev = this->focused_widget.lock()) {
 		prev->focused = false;
 		prev->on_focus_change();
+		// focus change may affect the rendered output of the previously focused widget
+		prev->set_dirty();
 	}
 
 	this->focused_widget = w;
@@ -56,5 +58,7 @@ void context::set_focused_widget(const std::shared_ptr<widget>& w)
 	if (w) {
 		w->focused = true;
 		w->on_focus_change();
+		// focus change may affect the rendered output of the newly focused widget
+		w->set_dirty();
 	}
 }

@@ -70,7 +70,7 @@ void progress_bar::on_fraction_change()
 	this->fraction_widget::on_fraction_change();
 
 	// the bar width depends on the fraction, so re-render the widget
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void progress_bar::on_resize()

@@ -122,12 +122,44 @@ public:
 	}
 
 private:
-	mutable bool cache_dirty = true;
+	/**
+	 * @brief Dirty flag: set when the widget's rendered output is stale and the widget needs
+	 * re-rendering. Set via set_dirty(), propagated up to the ancestors up to the root widget,
+	 * and consumed (cleared) by render_internal() after the widget has been re-rendered.
+	 * For widgets with caching enabled it also drives the re-rasterization of the cache texture;
+	 * the cache framebuffer itself is retained across dirty marks and re-used on re-rasterization.
+	 */
+	mutable bool dirty = true;
 	mutable std::shared_ptr<render::frame_buffer> cache_frame_buffer;
 
 	void render_from_cache(const mat4& matrix) const;
 
+public:
+	/**
+	 * @brief Mark this widget's rendered output as dirty (stale, needs re-rendering).
+	 * Sets the dirty flag on this widget and propagates it up to all ancestors up to the root
+	 * widget (stopping early at an ancestor which is already dirty). The GUI render loop uses
+	 * the root widget's dirty flag to decide whether the GUI needs to be re-rendered.
+	 * If this widget uses render caching, its cache texture is not released but re-used for the
+	 * next re-rasterization, which is performed on the next rendering of this widget.
+	 * Call this method whenever the widget's visual contents change.
+	 */
+	void set_dirty() noexcept;
+
+	/**
+	 * @brief Check if this widget's rendered output is dirty (stale, needs re-rendering).
+	 * @return true if the widget needs re-rendering.
+	 * @return false otherwise.
+	 */
+	bool is_dirty() const noexcept
+	{
+		return this->dirty;
+	}
+
 protected:
+	/**
+	 * @brief Alias of set_dirty(), kept for backwards compatibility.
+	 */
 	void clear_cache();
 
 public:
