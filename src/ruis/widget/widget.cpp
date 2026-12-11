@@ -107,6 +107,9 @@ bool widget::has_ancestor(const widget& w) const noexcept
 void widget::move_to(const vec2& new_pos)
 {
 	this->params.rectangle.p = new_pos;
+
+	// the widget is rendered at a different place now, the rendered output is stale
+	this->set_dirty();
 }
 
 void widget::resize(const ruis::vec2& new_dims)
@@ -131,7 +134,7 @@ void widget::on_resize()
 
 void widget::lay_out()
 {
-	this->clear_cache();
+	this->set_dirty();
 	this->layout_dirty = false;
 	this->on_lay_out();
 }
@@ -162,6 +165,9 @@ utki::shared_ref<widget> widget::replace_by(const utki::shared_ref<widget>& w)
 
 void widget::invalidate_layout() noexcept
 {
+	// layout change implies the rendered output is stale as well
+	this->set_dirty();
+
 	if (this->layout_dirty) {
 		return;
 	}
@@ -169,30 +175,31 @@ void widget::invalidate_layout() noexcept
 	if (this->parent()) {
 		this->parent()->invalidate_layout();
 	}
-
-	// TODO: this->clear_cache()?
-	this->cache_frame_buffer.reset();
 }
 
 void widget::invalidate_subtree_layout() noexcept
 {
 	// Mark only this widget as layout-dirty. This method does not invalidate the layout of
 	// this widget's ancestors (unlike invalidate_layout()); containers override it to also
-	// mark their children. The render cache is cleared as part of the (re-)layout pass.
-	// TODO: clear cache?
+	// mark their children. The dirty flag is also set on this widget (and propagated to its
+	// ancestors), while the descendants' dirty flags are set as part of the (re-)layout pass
+	// via widget::lay_out().
+	this->set_dirty();
 	this->layout_dirty = true;
 }
 
 void widget::render_internal(const ruis::mat4& matrix) const
 {
 	if (!this->rect().d.is_positive()) {
+		// note: the dirty flag is intentionally not cleared here, so that the widget is
+		// (re-)rendered as soon as it gets a positive size again
 		return;
 	}
 
 	auto& r = this->context.get().renderer.get();
 
 	if (this->is_cache_enabled()) {
-		if (this->cache_dirty) {
+		if (this->dirty) {
 			utki::scope_exit scissor_test_enabled_scope_exit(
 				[&r, scissor_test_was_enabled = r.ctx().is_scissor_enabled()]() {
 					r.ctx().enable_scissor(scissor_test_was_enabled);
@@ -200,9 +207,9 @@ void widget::render_internal(const ruis::mat4& matrix) const
 			);
 			r.ctx().enable_scissor(false);
 
-			this->cache_frame_buffer = this->render_to_texture(std::move(this->cache_frame_buffer)).to_shared_ptr();
-
-			this->cache_dirty = false;
+			// the existing cache framebuffer is passed in for re-use (render_to_texture()
+			// allocates a new one only if the dimensions do not match)
+			this->cache_frame_buffer = this->render_to_texture(this->cache_frame_buffer).to_shared_ptr();
 		}
 
 		// after rendering to texture it is most likely there will be transparent areas, so enable simple blending
@@ -242,6 +249,9 @@ void widget::render_internal(const ruis::mat4& matrix) const
 
 		r.ctx().enable_depth(false);
 	}
+
+	// the widget has been re-rendered, its rendered output is up to date now
+	this->dirty = false;
 
 	// render border
 #ifdef M_RUIS_RENDER_WIDGET_BORDERS
@@ -317,12 +327,20 @@ void widget::render_from_cache(const mat4& matrix) const
 	);
 }
 
+void widget::set_dirty() noexcept
+{
+	if (this->dirty) {
+		return;
+	}
+	this->dirty = true;
+	if (this->parent()) {
+		this->parent()->set_dirty();
+	}
+}
+
 void widget::clear_cache()
 {
-	this->cache_dirty = true;
-	if (this->parent()) {
-		this->parent()->clear_cache();
-	}
+	this->set_dirty();
 }
 
 bool widget::on_key_internal(const ruis::key_event& e)
@@ -467,6 +485,9 @@ void widget::set_enabled(bool enable)
 		this->set_unhovered();
 	}
 
+	// enabled state affects the rendered output
+	this->set_dirty();
+
 	this->on_enabled_change();
 }
 
@@ -476,6 +497,9 @@ void widget::set_visible(bool visible)
 	if (!this->is_visible()) {
 		this->set_unhovered();
 	}
+
+	// visibility change affects the rendered output
+	this->set_dirty();
 }
 
 void widget::set_unhovered()
@@ -513,6 +537,11 @@ void widget::set_hovered(bool is_hovered, unsigned pointer_id)
 		this->hovered.erase(pointer_id);
 	}
 
+	// NOTE: hover state is intentionally not marked dirty here. In this codebase hover does
+	// not change the rendered output of widgets (no style/render layer keys off hover), so
+	// invalidating on every hover change would over-invalidate. Widgets that do render
+	// differently based on hover are expected to mark themselves dirty from their own
+	// on_hovered_change() override.
 	this->on_hovered_change(pointer_id);
 }
 
@@ -633,7 +662,7 @@ widget::probe_response_set widget::probe(const tml::tree& command)
 			tml::tree("focused"s, {to_tml(this->is_focused())}),
 			tml::tree("cache"s, {
 				tml::tree("enabled"s, {to_tml(this->is_cache_enabled())}),
-				tml::tree("dirty"s, {to_tml(this->cache_dirty)}),
+				tml::tree("dirty"s, {to_tml(this->dirty)}),
 				tml::tree("present"s, {to_tml(this->cache_frame_buffer != nullptr)}),
 			}),
 		};

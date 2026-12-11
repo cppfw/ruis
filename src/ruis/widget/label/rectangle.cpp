@@ -70,7 +70,7 @@ void rectangle::set_fill_color(styled<ruis::color> color)
 	}
 
 	this->params.fill_color = std::move(color);
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void rectangle::set_stroke_color(styled<ruis::color> color)
@@ -80,7 +80,7 @@ void rectangle::set_stroke_color(styled<ruis::color> color)
 	}
 
 	this->params.stroke_color = std::move(color);
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void rectangle::set_stroke_width(styled<length> width)
@@ -91,7 +91,7 @@ void rectangle::set_stroke_width(styled<length> width)
 
 	this->params.stroke_width = std::move(width);
 	this->update_vaos();
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void rectangle::render(const ruis::mat4& matrix) const

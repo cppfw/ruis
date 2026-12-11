@@ -105,7 +105,7 @@ public:
 	void set_bar_color(const styled<ruis::color>& c)
 	{
 		this->params.specific.bar_color = c;
-		this->clear_cache();
+		this->set_dirty();
 	}
 
 private:

@@ -92,7 +92,7 @@ void nine_patch::update_cur_nine_patch()
 	utki::assert(this->params.source);
 	this->image_texture = this->params.source->image.get().get(this->context.get().units);
 
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void nine_patch::on_enabled_change()

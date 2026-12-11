@@ -89,6 +89,11 @@ void gui::render(const mat4& matrix) const
 		this->root_widget.get().lay_out();
 	}
 
+	if (!this->get_root().is_dirty()) {
+		// nothing in the GUI tree has changed since the last rendering, no need to redraw
+		return;
+	}
+
 	ruis::mat4 m = make_viewport_matrix(
 		matrix, //
 		this->viewport_rect.d

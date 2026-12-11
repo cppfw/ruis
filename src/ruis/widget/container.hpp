@@ -404,7 +404,8 @@ public:
 
 	/**
 	 * @brief Called when children list changes.
-	 * This implementation invalidates layout.
+	 * This implementation invalidates layout and marks the GUI as dirty (children list change
+	 * means the GUI needs re-layout and re-rendering).
 	 */
 	virtual void on_children_change()
 	{
