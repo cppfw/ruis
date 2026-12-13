@@ -79,8 +79,17 @@ void gui::set_root(utki::shared_ref<ruis::widget> w)
 	this->root_widget.get().resize(this->viewport_rect.d);
 }
 
+void gui::render() const
+{
+	this->render(this->context.get().ren().ctx().initial_matrix);
+}
+
 void gui::render(const mat4& matrix) const
 {
+	this->context.get().ren().ctx().clear_framebuffer_color();
+
+	// no clear of depth and stencil buffers, it will be done by individual widgets if needed
+
 	if (this->get_root().is_layout_dirty()) {
 		LOG([](auto& o) {
 			o << "root widget re-layout needed!" << std::endl;

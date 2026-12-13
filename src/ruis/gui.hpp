@@ -122,10 +122,20 @@ public:
 
 	/**
 	 * @brief Render GUI.
+	 * Uses the initial matrix of the rendering context.
+	 * Clears the color buffer of the currently bound framebuffer before rendering;
+	 * depth and stencil buffers are not cleared, individual widgets clear them if needed.
+	 */
+	void render() const;
+
+	/**
+	 * @brief Render GUI.
 	 * Assumes that passed in matrix sets up a right-handed coordinate system so that:
 	 * - x-axis right, left screen edge is at 0, right screen edge is at 1.
 	 * - y-axis down, top screen edge is at 0, bottom screen edge is at 1.
 	 * - z-axis away.
+	 * Clears the color buffer of the currently bound framebuffer before rendering;
+	 * depth and stencil buffers are not cleared, individual widgets clear them if needed.
 	 * @param matrix - use this transformation matrix. Usually a renderer's initial matrix.
 	 */
 	void render(const mat4& matrix) const;
