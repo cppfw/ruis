@@ -60,8 +60,12 @@ text::~text()
 
 void text::update(uint32_t dt)
 {
+	if (dt == 0) {
+		return;
+	}
+
 	this->marquee_time += dt;
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void text::on_lay_out()

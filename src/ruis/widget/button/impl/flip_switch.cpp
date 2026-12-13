@@ -48,7 +48,7 @@ void flip_switch::on_pressed_change()
 	this->from_progress = this->progress;
 	this->to_progress = this->is_pressed() ? real(1) : real(0);
 
-	this->clear_cache();
+	this->set_dirty();
 
 	// rewind() is required because animation::play() does not reset the animation's
 	// remaining time; without it a reused animation would be considered already ended
@@ -246,12 +246,12 @@ flip_switch::flip_switch(
 	this->knob_animation.get().update_handler = [this](real factor) {
 		this->progress = this->from_progress + (this->to_progress - this->from_progress) * factor;
 		this->apply_progress(this->progress);
-		this->clear_cache();
+		this->set_dirty();
 	};
 	this->knob_animation.get().end_handler = [this](uint32_t) {
 		// snap to the exact target on completion to avoid any floating-point drift
 		this->progress = this->to_progress;
 		this->apply_progress(this->progress);
-		this->clear_cache();
+		this->set_dirty();
 	};
 }

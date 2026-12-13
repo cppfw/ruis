@@ -72,6 +72,10 @@ void nine_patch::set_nine_patch(std::shared_ptr<const res::nine_patch> np)
 	this->params.source = std::move(np);
 
 	this->update_cur_nine_patch();
+
+	// note: update_cur_nine_patch() also marks dirty, but only when the new source is not null;
+	// this call covers the case when the nine patch is cleared
+	this->set_dirty();
 }
 
 sides<real> nine_patch::get_min_borders() const noexcept
@@ -92,7 +96,7 @@ void nine_patch::update_cur_nine_patch()
 	utki::assert(this->params.source);
 	this->image_texture = this->params.source->image.get().get(this->context.get().units);
 
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void nine_patch::on_enabled_change()

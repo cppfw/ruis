@@ -87,6 +87,17 @@ public:
 		return this->root_widget.get();
 	}
 
+	/**
+	 * @brief Check whether the GUI tree has changed since the last rendering.
+	 * Returns the dirty flag of the root widget; it is set whenever anything in the
+	 * widget tree that affects the rendering output changes.
+	 * @return true if the root widget is dirty.
+	 */
+	bool is_dirty() const noexcept
+	{
+		return this->get_root().is_dirty();
+	}
+
 private:
 	ruis::rect viewport_rect = {0, 0, 0, 0};
 

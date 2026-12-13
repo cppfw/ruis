@@ -86,5 +86,5 @@ void radio_button::on_pressed_change()
 {
 	this->choice_button::on_pressed_change();
 	this->check_widget.get().set_visible(this->is_pressed());
-	this->clear_cache();
+	this->set_dirty();
 }

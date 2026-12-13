@@ -63,4 +63,7 @@ void spinning_image::set_active(bool active)
 void spinning_image::update(uint32_t dt_ms)
 {
 	angle += this->params.rounds_per_second / real(std::milli::den) * real(dt_ms);
+
+	// the rotation angle changed, so the rendering output is stale
+	this->set_dirty();
 }

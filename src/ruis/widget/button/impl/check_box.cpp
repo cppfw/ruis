@@ -85,6 +85,6 @@ check_box::check_box(
 void check_box::on_pressed_change()
 {
 	this->tick_widget.set_visible(this->is_pressed());
-	this->clear_cache();
+	this->set_dirty();
 	this->toggle_button::on_pressed_change();
 }

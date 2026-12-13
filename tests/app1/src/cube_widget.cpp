@@ -73,7 +73,7 @@ void cube_widget::update(uint32_t dt)
 		this->fpsSecCounter = 0;
 		this->fps = 0;
 	}
-	this->clear_cache();
+	this->set_dirty();
 }
 
 void cube_widget::render(const ruis::mat4& matrix) const

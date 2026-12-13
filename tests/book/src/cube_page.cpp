@@ -85,7 +85,7 @@ public:
 			this->fpsSecCounter = 0;
 			this->fps = 0;
 		}
-		this->clear_cache();
+		this->set_dirty();
 	}
 
 	void render(const ruis::mat4& matrix) const override

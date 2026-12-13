@@ -92,12 +92,12 @@ scroll_bar::scroll_bar( //
 	// the fade-out animation linearly decreases the indicator's alpha from 1 to 0
 	this->fade_animation.get().update_handler = [this](real factor) {
 		this->fade_factor = factor;
-		this->clear_cache(); // re-render with the new alpha
+		this->set_dirty(); // re-render with the new alpha
 	};
 	this->fade_animation.get().end_handler = [this](uint32_t) {
 		// the fade-out animation is complete, become not-drawn again
 		this->cur_state = state::hidden;
-		this->clear_cache();
+		this->set_dirty();
 	};
 }
 
@@ -170,7 +170,7 @@ void scroll_bar::on_scroll_indicator_change()
 	this->fade_timeout_timer.get().start(this->params.specific.fade_timeout_ms);
 
 	// make the indicator visible right away
-	this->clear_cache();
+	this->set_dirty();
 }
 
 real scroll_bar::current_alpha() const

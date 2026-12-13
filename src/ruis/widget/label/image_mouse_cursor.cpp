@@ -54,13 +54,19 @@ void image_mouse_cursor::set_cursor(const utki::shared_ref<const res::cursor>& c
 	this->params.cursor = cursor.to_shared_ptr();
 	utki::assert(this->params.cursor);
 	this->quad_tex.reset();
+
+	// the rendered cursor image has changed
+	this->set_dirty();
 }
 
 event_status image_mouse_cursor::on_mouse_move(const mouse_move_event& e)
 {
+	// the cursor is rendered at this->cursor_pos, so any pointer move may change the
+	// rendered output; the position itself is tracked only for the main pointer
 	if (e.pointer_id == 0) {
 		this->cursor_pos = e.pos;
 	}
+	this->set_dirty();
 	return this->container::on_mouse_move(e);
 }
 

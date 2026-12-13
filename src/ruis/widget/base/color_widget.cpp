@@ -42,7 +42,7 @@ void color_widget::set_color(styled<ruis::color> color)
 	}
 
 	this->color = std::move(color);
-	this->clear_cache();
+	this->set_dirty();
 	this->on_color_change();
 }
 
