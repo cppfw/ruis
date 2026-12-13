@@ -75,10 +75,16 @@ public:
 			if (!this->grabbed_by_pointer_id.has_value()) {
 				this->grabbed_by_pointer_id = e.pointer_id;
 				this->grab_point = e.pos;
+
+				// the grab state affects rendering, so the rendering output is stale
+				this->set_dirty();
 			}
 		} else {
 			if (this->grabbed_by_pointer_id.has_value() && this->grabbed_by_pointer_id.value() == e.pointer_id) {
 				this->grabbed_by_pointer_id.reset();
+
+				// the grab state affects rendering, so the rendering output is stale
+				this->set_dirty();
 
 				if (!this->is_hovered(e.pointer_id)) {
 					this->context.get().window().pop_mouse_cursor(this->arrows_cursor_id);
@@ -141,6 +147,9 @@ public:
 
 	void on_hovered_change(unsigned pointer_id) override
 	{
+		// this widget renders differently when hovered, so mark itself as dirty
+		this->set_dirty();
+
 		// the cursor is not changed while a grab is in progress
 		if (this->grabbed_by_pointer_id.has_value()) {
 			return;

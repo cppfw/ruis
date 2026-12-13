@@ -166,6 +166,9 @@ void image::set_image(std::shared_ptr<const res::image> image)
 
 	this->params.source = std::move(image);
 	this->texture.reset();
+
+	// the image to render changed, so the rendering output is stale
+	this->set_dirty();
 }
 
 void image::on_resize()

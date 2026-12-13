@@ -72,6 +72,9 @@ void nine_patch::set_nine_patch(std::shared_ptr<const res::nine_patch> np)
 	this->params.source = std::move(np);
 
 	this->update_cur_nine_patch();
+
+	// the nine patch may have been cleared (source == null), so mark dirty unconditionally
+	this->set_dirty();
 }
 
 sides<real> nine_patch::get_min_borders() const noexcept

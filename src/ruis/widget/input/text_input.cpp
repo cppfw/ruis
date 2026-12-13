@@ -240,6 +240,9 @@ void text_input::set_cursor_index(
 
 	this->selection_start_pos = this->index_to_pos(this->selection_start_index);
 
+	// the cursor and/or selection position changed, so the rendering output is stale
+	this->set_dirty();
+
 	if (!this->is_focused()) {
 		this->focus();
 	}
@@ -368,6 +371,9 @@ size_t text_input::pos_to_index(real pos)
 void text_input::update(uint32_t dt)
 {
 	this->cursor_blink_visible = !this->cursor_blink_visible;
+
+	// the cursor visibility changed, so the rendering output is stale
+	this->set_dirty();
 }
 
 void text_input::on_focus_change()
