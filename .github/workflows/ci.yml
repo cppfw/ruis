@@ -54,7 +54,8 @@ jobs:
         run: make config=gcov test
       - name: generate coverage report
         # due to some bug in gcov, we need to use --gcov-ignore-parse-errors=negative_hits.warn
-        run: pipx run gcovr --gcov-ignore-parse-errors=negative_hits.warn --exclude-throw-branches --filter src/ --cobertura > cobertura.xml
+        # NOTE: gcovr version is pinned because 8.5 has a merge assertion bug for functions defined on multiple lines (fixed in 8.6, see https://gcovr.com/en/stable/known_bugs.html), see cppfw/ruis#215
+        run: pipx run gcovr==8.9 --gcov-ignore-parse-errors=negative_hits.warn --exclude-throw-branches --filter src/ --cobertura > cobertura.xml
       - name: upload coverage report to artifacts
         uses: actions/upload-artifact@v7
         with:
