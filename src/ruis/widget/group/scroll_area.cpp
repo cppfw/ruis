@@ -131,11 +131,14 @@ void scroll_area::set_scroll_pos(const vec2& new_scroll_pos)
 
 	this->clamp_scroll_pos();
 
-	if (this->cur_scroll_pos != old_scroll_pos) {
-		// the scroll position changed, so the rendering output is stale (the child is rendered
-		// with the scroll offset applied)
-		this->set_dirty();
+	if (this->cur_scroll_pos == old_scroll_pos) {
+		// the scroll position has not changed, nothing to do
+		return;
 	}
+
+	// the scroll position changed, so the rendering output is stale (the child is rendered
+	// with the scroll offset applied)
+	this->set_dirty();
 
 	// std::cout << "sceoll_area::set_scroll_pos(): after clamping this->cur_scroll_pos: " << this->cur_scroll_pos << "\n";
 

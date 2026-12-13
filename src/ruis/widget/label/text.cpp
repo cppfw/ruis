@@ -60,6 +60,10 @@ text::~text()
 
 void text::update(uint32_t dt)
 {
+	if (dt == 0) {
+		return;
+	}
+
 	this->marquee_time += dt;
 	this->set_dirty();
 }

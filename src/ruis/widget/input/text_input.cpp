@@ -385,6 +385,8 @@ void text_input::on_focus_change()
 	} else {
 		this->context.get().updater.get().stop(*this);
 	}
+	// the cursor is only rendered when focused, so the focus change affects the rendering output
+	this->set_dirty();
 	this->context.get().window().set_virtual_keyboard_visible(this->is_focused(), this->params.keyboard_kind);
 }
 

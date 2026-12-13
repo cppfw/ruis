@@ -156,12 +156,6 @@ public:
 		return this->dirty;
 	}
 
-protected:
-	/**
-	 * @brief Alias of set_dirty(), kept for backwards compatibility.
-	 */
-	void clear_cache();
-
 public:
 	/**
 	 * @brief Enable/disable caching.

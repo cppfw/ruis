@@ -73,7 +73,8 @@ void nine_patch::set_nine_patch(std::shared_ptr<const res::nine_patch> np)
 
 	this->update_cur_nine_patch();
 
-	// the nine patch may have been cleared (source == null), so mark dirty unconditionally
+	// note: update_cur_nine_patch() also marks dirty, but only when the new source is not null;
+	// this call covers the case when the nine patch is cleared
 	this->set_dirty();
 }
 

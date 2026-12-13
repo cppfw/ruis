@@ -338,11 +338,6 @@ void widget::set_dirty() noexcept
 	}
 }
 
-void widget::clear_cache()
-{
-	this->set_dirty();
-}
-
 bool widget::on_key_internal(const ruis::key_event& e)
 {
 	if (this->is_interactive()) {
@@ -484,9 +479,6 @@ void widget::set_enabled(bool enable)
 	if (!this->is_enabled()) {
 		this->set_unhovered();
 	}
-
-	// enabled state affects the rendered output
-	this->set_dirty();
 
 	this->on_enabled_change();
 }
