@@ -128,8 +128,6 @@ void updater::update_updateable(const std::shared_ptr<ruis::updateable>& u)
 	// at this point updateable is removed from update queue, so set it to nullptr
 	u->queue = nullptr;
 
-	this->any_updated = true;
-
 	u->update(this->last_updated_timestamp - u->started_at);
 
 	// if not stopped during update, and not started again, then add it back
@@ -142,8 +140,6 @@ void updater::update_updateable(const std::shared_ptr<ruis::updateable>& u)
 
 uint32_t updater::update()
 {
-	this->any_updated = false;
-
 	uint32_t cur_ticks = this->get_ticks_ms();
 
 	// std::cout << "updater::update(): invoked" << std::endl;
