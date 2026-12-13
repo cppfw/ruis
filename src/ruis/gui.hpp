@@ -98,6 +98,17 @@ public:
 		return this->get_root().is_dirty();
 	}
 
+	/**
+	 * @brief Mark the whole GUI tree as changed since the last rendering.
+	 * Calls set_dirty() on the root widget, which propagates the dirty flag
+	 * to the whole widget tree, so the GUI will be rendered again on the next
+	 * rendering pass.
+	 */
+	void set_dirty()
+	{
+		this->get_root().set_dirty();
+	}
+
 private:
 	ruis::rect viewport_rect = {0, 0, 0, 0};
 
