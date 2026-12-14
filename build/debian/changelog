@@ -1,3 +1,9 @@
+libruis (0.6.33) unstable; urgency=medium
+
+  * make native_window::is_vsync_enabled public
+
+ -- Ivan Gagis <igagis@gmail.com>  Mon, 14 Dec 2026 10:52:30 +0000
+
 libruis (0.6.32) unstable; urgency=medium
 
   * make set/get framebuffer protected
