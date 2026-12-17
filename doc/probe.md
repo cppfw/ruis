@@ -451,6 +451,32 @@ The response is **exactly the probe response of the target widget** (like the
 For `for_focused` with no focused widget the response is a `ruis::gui`
 error section instead: `error { no_focused_widget }`.
 
+**Window control** — query and control the native window state:
+
+| command | form | notes |
+| ------- | ---- | ----- |
+| `set_minimized{true\|false}` | — | minimize or unminimize the window |
+| `is_minimized` | — | query if window is minimized (returns `true` or `false`) |
+| `set_maximized{true\|false}` | — | maximize or unmaximize the window |
+| `is_maximized` | — | query if window is maximized (returns `true` or `false`) |
+| `set_fullscreen{true\|false}` | — | enter or exit fullscreen mode |
+| `is_fullscreen` | — | query if window is fullscreen (returns `true` or `false`) |
+| `get_dims` | — | get window dimensions (returns two nodes: width, height) |
+| `set_dims{width height}` | — | set window dimensions in pixels |
+| `set_mouse_cursor_visible{true\|false}` | — | show or hide the mouse cursor |
+| `set_virtual_keyboard_visible{true\|false}` | — | show or hide the virtual keyboard (mobile platforms) |
+
+**Important syntax note:** The set commands take their parameters as children of
+the command node (enclosed in braces). For example, `set_maximized{true}` has a
+single child `true`.
+
+The query commands (`is_minimized`, `is_maximized`, `is_fullscreen`, `get_dims`)
+return plain values directly: a single `true`/`false` node for the boolean
+queries, or two nodes with the dimensions for `get_dims`.
+
+The set commands return a single `ok` node on success, or an `error` node with
+diagnostic information if the parameters are malformed.
+
 ## The application-level probe
 
 `ruisapp::application::probe()` is the same mechanism one level up: the
