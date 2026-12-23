@@ -22,10 +22,11 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #include "dialog.hpp"
 
 #include "../../../context.hpp"
+#include "../../../util/events.hpp"
+#include "../../../util/key.hpp"
 #include "../../label/padding.hpp"
 #include "../../label/rectangle.hpp"
 #include "../../proxy/click_proxy.hpp"
-#include "../../proxy/key_proxy.hpp"
 #include "../../proxy/mouse_proxy.hpp"
 
 using namespace ruis;
@@ -35,8 +36,8 @@ namespace {
 
 namespace m = ruis::make;
 
-// Builds the dialog chrome (dimming background, close-on-click/keypress proxies and the styled
-// panel) surrounding the given 'children'.
+// Builds the dialog chrome (dimming background, close-on-click proxy and the styled panel)
+// surrounding the given 'children'.
 // The panel is a containing widget, so its own content container is used to hold the given
 // 'children'. The result is the chrome widgets to add to the dialog along with the panel's
 // content container which holds the dialog contents.
@@ -44,8 +45,7 @@ std::tuple<widget_list, std::reference_wrapper<ruis::container>> make_chrome(
 	const utki::shared_ref<ruis::context>& c, //
 	dialog::all_parameters params, //
 	widget_list children, //
-	std::function<void(ruis::click_proxy&)> bg_click_handler, //
-	std::function<ruis::event_status(ruis::key_proxy&, const ruis::key_event&)> key_handler
+	std::function<void(ruis::click_proxy&)> bg_click_handler
 )
 {
 	const auto& style = c.get().style();
@@ -77,21 +77,6 @@ std::tuple<widget_list, std::reference_wrapper<ruis::container>> make_chrome(
 				.click_handler = std::move(bg_click_handler)
 			}
 		}
-	);
-	// clang-format on
-
-	// Key proxy to close the dialog on Escape key press
-	// clang-format off
-	auto key_proxy = m::key_proxy(c,
-		{
-			.layout_params{
-				.dims = {ruis::dim::fill, ruis::dim::fill}
-			},
-			.key_proxy_params{
-				.key_handler = std::move(key_handler)
-			}
-		},
-		{}
 	);
 	// clang-format on
 
@@ -189,7 +174,6 @@ std::tuple<widget_list, std::reference_wrapper<ruis::container>> make_chrome(
 		widget_list{//
 					std::move(dim_bg), //
 					std::move(bg_click_proxy), //
-					std::move(key_proxy), //
 					std::move(margin_container)
 		}, //
 		std::ref(content_container)
@@ -239,13 +223,6 @@ dialog::dialog(
 			std::move(children), //
 			[this](ruis::click_proxy&) {
 				this->close();
-			}, //
-			[this](ruis::key_proxy&, const ruis::key_event& e) -> ruis::event_status {
-				if (e.action == ruis::button_action::press && e.combo.key == ruis::key::escape) {
-					this->close();
-					return ruis::event_status::consumed;
-				}
-				return ruis::event_status::propagate;
 			} //
 		) //
 	)
@@ -259,6 +236,15 @@ void dialog::close()
 			self->remove_from_parent();
 		}
 	});
+}
+
+event_status dialog::on_key(const ruis::key_event& e)
+{
+	if (e.action == ruis::button_action::press && e.combo.key == ruis::key::escape) {
+		this->close();
+		return ruis::event_status::consumed;
+	}
+	return ruis::event_status::propagate;
 }
 
 utki::shared_ref<ruis::touch::dialog> ruis::touch::make::dialog(
