@@ -35,7 +35,7 @@ namespace ruis::touch {
  * The dialog encapsulates the common (chrome) parts of a modal dialog:
  * - a dimming background covering the whole area of the dialog,
  * - a click proxy which closes the dialog when a click outside of the dialog panel occurs,
- * - a key proxy which closes the dialog when the Escape key is pressed,
+ * - handling of the Escape key press which closes the dialog (see on_key()),
  * - a styled panel background (with margin, padding, color and corner radii) containing the dialog content.
  * The dialog is meant to be shown on top of the overlay (see ruis::overlay) and by default it fills
  * the whole area it is placed into.
@@ -112,6 +112,14 @@ public:
 	 * Removes the dialog widget from its parent.
 	 */
 	void close();
+
+	/**
+	 * @brief Handle keyboard key event.
+	 * Closes the dialog when the Escape key is pressed.
+	 * @param e - key event information.
+	 * @return 'consumed' when the Escape key is pressed, 'propagate' otherwise.
+	 */
+	event_status on_key(const ruis::key_event& e) override;
 };
 
 namespace make {
