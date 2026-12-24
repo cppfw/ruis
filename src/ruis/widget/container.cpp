@@ -60,6 +60,14 @@ container::container(
 	}
 }
 
+container::~container()
+{
+	// drop the focus if the focused widget is this container or one of its descendants,
+	// so that the focused widget would not receive updates or access to the widget tree
+	// that is being destroyed
+	this->unfocus_if_focused_is_self_or_descendant();
+}
+
 void container::render_child(
 	const mat4& matrix, //
 	const widget& c
@@ -409,6 +417,11 @@ widget_list::const_iterator container::erase(widget_list::const_iterator child)
 	w.get().parent_container = nullptr;
 	w.get().set_unhovered();
 	w.get().on_parent_change();
+
+	// the erased widget might be focused or contain the focused widget;
+	// the focus must be dropped so that the detached widget would not receive updates
+	// or access to the widget tree it is no longer a part of
+	this->unfocus_if_focused_is_self_or_descendant();
 
 	this->on_children_change();
 
