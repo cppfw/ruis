@@ -1,6 +1,6 @@
 [submodule "tests/harness/modules/ruisapp"]
 	path = tests/harness/modules/ruisapp
-	url = https://github.com/igagis-bot/ruisapp
+	url = ../ruisapp
 	branch = main
 [submodule "tests/harness/modules/ruis-render-opengl"]
 	path = tests/harness/modules/ruis-render-opengl
