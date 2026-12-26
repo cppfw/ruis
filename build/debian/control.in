@@ -26,6 +26,8 @@ Build-Depends:
 	libtst-dev (>= 0.3.9),
 	libsetka-dev (>= 1.0.43),
 	libgtk-4-dev,
+	libclargs-dev,
+	libxpresent-dev,
 	libsdl2-dev
 Build-Depends-Indep: doxygen
 
