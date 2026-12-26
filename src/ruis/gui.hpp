@@ -21,6 +21,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
+#include <string_view>
+
 #include "widget/widget.hpp"
 
 #include "context.hpp"
@@ -199,39 +201,14 @@ public:
 	);
 
 	/**
-	 * @brief Input string provider.
-	 * Override this class to pass in the character input information when user makes character input.
-	 */
-	struct input_string_provider {
-		/**
-		 * @brief Get string.
-		 * Override this function to return entered text.
-		 * @return The text that the user has entered.
-		 */
-		virtual std::u32string get() const = 0;
-
-		input_string_provider() = default;
-
-		input_string_provider(const input_string_provider&) = default;
-		input_string_provider& operator=(const input_string_provider&) = default;
-
-		input_string_provider(input_string_provider&&) = default;
-		input_string_provider& operator=(input_string_provider&&) = default;
-
-		virtual ~input_string_provider() = default;
-	};
-
-	/**
 	 * @brief Feed in the character input event to the GUI.
-	 * The idea with input_string_provider parameter is that we don't want to calculate the unicode string
-	 * unless it is really needed, thus provide the string only when get() method is called.
 	 * This method is supposed to receive also a repeated key events when user holds down the key, as well as initial
-	 * key press. input_string_provider may provide empty string.
-	 * @param string_provider - input string provider.
+	 * key press. The string may be empty.
+	 * @param string - the entered text.
 	 * @param key_code - key code associated with character input, can be unknown.
 	 */
 	void send_character_input(
-		const input_string_provider& string_provider, //
+		std::u32string_view string, //
 		ruis::key key_code
 	);
 

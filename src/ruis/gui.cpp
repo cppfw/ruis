@@ -179,15 +179,14 @@ void gui::send_key(
 }
 
 void gui::send_character_input(
-	const input_string_provider& string_provider, //
+	std::u32string_view string, //
 	key key_code
 )
 {
 	if (auto w = this->ctx().focused_widget.lock()) {
 		if (auto c = dynamic_cast<character_input_widget*>(w.get())) {
 			character_input_event e;
-			auto str = string_provider.get();
-			e.string = str;
+			e.string = string;
 			e.combo.key = key_code;
 			e.combo.modifiers = this->key_modifiers;
 
@@ -197,16 +196,6 @@ void gui::send_character_input(
 }
 
 namespace {
-
-// an input string provider that returns a fixed string (for send_character_input)
-struct fixed_input_string_provider : public gui::input_string_provider {
-	std::u32string str;
-
-	std::u32string get() const override
-	{
-		return this->str;
-	}
-};
 
 // success response: ok
 tml::forest make_gui_ok()
@@ -294,9 +283,8 @@ tml::forest gui::probe(const tml::tree& command)
 		} catch (const std::exception& e) {
 			return make_gui_error(e.what());
 		}
-		fixed_input_string_provider provider;
-		provider.str = utki::to_utf32(str);
-		this->send_character_input(provider, k);
+		const std::u32string utf32_str = utki::to_utf32(str);
+		this->send_character_input(utf32_str, k);
 		return make_gui_ok();
 	} else if (command.value == "set_minimized") {
 		try {
