@@ -147,7 +147,7 @@ public:
 	container(container&&) = delete;
 	container& operator=(container&&) = delete;
 
-	~container() override = default;
+	~container() override;
 
 	const ruis::layout& get_layout() const
 	{

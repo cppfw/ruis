@@ -623,6 +623,15 @@ public:
 	void unfocus() noexcept;
 
 	/**
+	 * @brief Drops the focus if the focused widget is this widget or one of its descendants.
+	 *
+	 * This is needed to avoid keeping a focused widget that is no longer attached to the widget tree:
+	 * a focused widget is expected to be a part of the widget tree, otherwise, e.g., its periodic
+	 * updates (like the cursor blinking of a text input) would access the already destroyed parent widgets.
+	 */
+	void unfocus_if_focused_is_self_or_descendant();
+
+	/**
 	 * @brief Check if this widget is focused.
 	 * @return true if widget is focused.
 	 * @return false otherwise.

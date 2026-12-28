@@ -382,6 +382,18 @@ void widget::unfocus() noexcept
 	this->context.get().set_focused_widget(nullptr);
 }
 
+void widget::unfocus_if_focused_is_self_or_descendant()
+{
+	auto focused = this->context.get().focused_widget.lock();
+
+	for (const widget* w = focused.get(); w != nullptr; w = w->parent()) {
+		if (w == this) {
+			this->context.get().set_focused_widget(nullptr);
+			return;
+		}
+	}
+}
+
 r4::rectangle<uint32_t> widget::compute_viewport_rect(const mat4& matrix) const noexcept
 {
 	return {
